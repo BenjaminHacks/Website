@@ -1,0 +1,328 @@
+Index
+ · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benjamin Ru</title>
+<meta name="claude:search" content="Personal portfolio website of Benjamin Ru, a biomedical engineering student working on machine learning for health. Shows projects, skills, experience, awards and contact links. Clean purple and black design with project cards that open on hover or tap, and a full-screen title page with a moving heartbeat trace and heart rate slider.">
+<meta name="description" content="Benjamin Ru, biomedical engineering student at Western University building machine learning projects for health.">
+<meta property="og:title" content="Benjamin Ru">
+<meta property="og:description" content="Biomedical engineering student at Western University building machine learning projects for health.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b12'/%3E%3Cpath d='M3 18h7l3-11 5 18 3-7h8' fill='none' stroke='%23b69cff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One dark palette on purpose. Change the site's colours here. */
+:root{--bg:#0d0b12;--deep:#060509;--lift:#17131f;--line:#3a3154;--ink:#f4f2f8;--soft:#b8b1c7;--ice:#b69cff;--hot:#e8b9ff;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:32px}
+h3{font-size:25px}
+p{margin:0;max-width:64ch}
+a{color:var(--ice);text-underline-offset:4px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(52px,7vw,96px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.deep{background:var(--deep)}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ice);border-radius:4px;background:none;color:var(--ink);font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn,a{transition:color .35s,background-color .35s,border-color .35s}
+.btn:hover{background:var(--lift)}
+.btn.main{background:var(--ice);color:var(--deep)}
+.btn.main:hover{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+ 
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(5vw,16px,calc((100vw - 1240px)/2))}
+header a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:56px}
+header>a{font:600 19px Inter,sans-serif;flex:none}
+#home{transition:opacity .5s,visibility .5s}
+#home.off{opacity:0;visibility:hidden}
+nav{display:flex;gap:24px}
+nav a{font-size:15px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav{gap:14px}nav a{font-size:14px}nav .opt{display:none}}
+</style>
+<header>
+  <a href="#top" id="home">Benjamin Ru</a>
+  <nav aria-label="Sections">
+    <a class="opt" href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#awards">Awards</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+ 
+<main id="top">
+<style>
+.title{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;flex-direction:column;background:var(--deep);overflow:hidden}
+.who{margin:auto 0;padding:40px max(5vw,16px,calc((100vw - 1240px)/2)) 16px;will-change:transform,opacity}
+.who h1{font-size:clamp(52px,11vw,136px);line-height:1;letter-spacing:-.045em}
+.who p{font-size:clamp(19px,2.3vw,27px);line-height:1.4;margin-top:24px;max-width:none}
+.who p+p{margin-top:6px}
+.who>*{animation:in 1.1s var(--ease) both}
+.who>:nth-child(2){animation-delay:.18s}.who>:nth-child(3){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(28px)}}
+#ecg{display:block;width:100%;height:clamp(130px,24vh,220px);animation:in 1.6s .4s var(--ease) both}
+.mon{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:4px max(5vw,16px,calc((100vw - 1240px)/2)) 24px;font-size:15px;color:var(--soft)}
+.mon a{display:inline-flex;align-items:center;min-height:44px}
+.mon div{display:flex;align-items:center;gap:14px;flex:0 1 360px}
+.mon label{flex:none}
+.mon input{flex:1;height:44px;accent-color:var(--ice);cursor:pointer}
+.mon output{flex:none;width:66px;text-align:right;color:var(--ink);font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,90px)}
+.about h2{margin:0}
+.about p{font-size:19px}
+.about .now{color:var(--ice);margin-top:16px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="title">
+  <div class="who" id="who">
+    <h1>Benjamin Ru</h1>
+    <p>Biomedical engineering student at Western University</p>
+    <p class="soft">Currently designing biomedical devices with the WEBMC team</p>
+  </div>
+  <canvas id="ecg" role="img" aria-label="Moving illustration of a heartbeat trace"></canvas>
+  <div class="mon">
+    <a href="#about">About me</a>
+    <div><label for="bpm">Heart rate</label><input type="range" id="bpm" min="45" max="160" value="72"><output id="rate" for="bpm">72 bpm</output></div>
+  </div>
+</section>
+ 
+<section class="band about" id="about">
+  <h2>I build machine learning projects for health.</h2>
+  <div>
+    <p class="soft">I'm a first-year student who likes the place where code meets the body, from heart data to human movement.</p>
+    <p class="now">Looking for a summer 2027 research position in AI and biomedical engineering.</p>
+    <div class="go"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+</section>
+ 
+<style>
+#projects h2{margin-bottom:8px}
+.tip{color:var(--soft);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.card{grid-column:span 2;display:flex;flex-direction:column;background:var(--lift);border:1px solid var(--line);border-radius:10px;padding:22px;cursor:pointer;transition:border-color .6s,transform .7s var(--ease),opacity .9s var(--ease),translate .9s var(--ease)}
+.card:nth-child(-n+2){grid-column:span 3}
+.card.on{border-color:var(--ice);transform:translateY(-4px)}
+.card h3{font-size:22px}
+.card h3 button{all:unset;cursor:pointer;display:block;width:100%}
+.card h3 button:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+.card .meta{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.win{color:var(--hot);font-weight:600}
+.stage{display:grid;flex:1}
+.stage>*{grid-area:1/1}
+.stage svg{display:block;width:100%;max-height:330px;align-self:center;transition:opacity .55s ease,transform .8s var(--ease)}
+.stage svg text{font:500 14px Inter,sans-serif;fill:var(--soft)}
+.more{font-size:16px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s ease,transform .7s var(--ease),visibility .45s;display:flex;flex-direction:column}
+.on .more{opacity:1;visibility:visible;transform:none;transition-delay:.1s}
+.on .stage svg{opacity:0;transform:scale(.94)}
+.more p+p{margin-top:10px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px;padding:0;margin:14px 0 6px;color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){.card,.card:nth-child(-n+2){grid-column:span 3}.card:first-child{grid-column:span 6}}
+@media(max-width:600px){.card:nth-child(n){grid-column:span 6}}
+</style>
+<section class="band" id="projects">
+  <h2>Projects</h2>
+  <p class="tip">Hover over or tap a project to see more.</p>
+  <div class="cards">
+    <article class="card" id="heart">
+      <h3><button aria-expanded="false" aria-controls="heart-more">Heart disease classifier</button></h3>
+      <p class="meta">June to September 2026</p>
+      <div class="stage">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a logistic curve turning clinical measurements into a probability">
+      <path d="M50 250H440M50 50V250" stroke="#3a3154" stroke-width="2" fill="none"/>
+      <path d="M50 150H440" stroke="#3a3154" stroke-width="2" stroke-dasharray="5 7"/>
+      <path d="M50 244C190 242 205 210 245 150S300 58 440 56" fill="none" stroke="#b69cff" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#b8b1c7"><circle cx="85" cy="250" r="7"/><circle cx="118" cy="250" r="7"/><circle cx="150" cy="250" r="7"/><circle cx="196" cy="250" r="7"/><circle cx="262" cy="250" r="7"/></g>
+      <g fill="#e8b9ff"><circle cx="222" cy="50" r="7"/><circle cx="290" cy="50" r="7"/><circle cx="328" cy="50" r="7"/><circle cx="366" cy="50" r="7"/><circle cx="410" cy="50" r="7"/></g>
+      <text x="50" y="32">Disease present</text><text x="50" y="278">Disease absent</text><text x="440" y="278" text-anchor="end">Clinical measurements</text>
+    </svg>
+        <div class="more" id="heart-more"><p>Can basic clinical measurements, like age, cholesterol and resting blood pressure, flag heart disease? This model estimates the probability from 13 features, trained and tested on 297 patients in the UCI Cleveland dataset.</p><p>I paid closest attention to recall, because missing a sick patient is a worse mistake than a false alarm.</p><ul class="tags"><li>Python</li><li>scikit-learn</li><li>Logistic regression</li></ul><div class="links"><a href="https://github.com/BenjaminHacks">My GitHub</a><a href="https://doi.org/10.24432/C52P4X">Dataset</a></div></div>
+      </div>
+    </article>
+    <article class="card" id="trueform">
+      <h3><button aria-expanded="false" aria-controls="trueform-more">TrueForm</button></h3>
+      <p class="meta"><span class="win">Won Best Use of Gen AI</span>, MasseyHacks XI</p>
+      <div class="stage">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a person in a push-up with tracked joints and an elbow angle">
+      <path d="M30 246H450" stroke="#3a3154" stroke-width="3"/>
+      <g fill="none" stroke="#b69cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M142 148L262 180L345 208L420 236"/><path d="M142 148L196 194L142 240"/></g>
+      <circle cx="104" cy="122" r="25" fill="none" stroke="#b69cff" stroke-width="7"/>
+      <path d="M177 178A25 25 0 0 0 177 210" fill="none" stroke="#e8b9ff" stroke-width="4"/>
+      <g fill="#e8b9ff"><circle cx="142" cy="148" r="9"/><circle cx="196" cy="194" r="9"/><circle cx="142" cy="240" r="9"/><circle cx="262" cy="180" r="9"/><circle cx="345" cy="208" r="9"/><circle cx="420" cy="236" r="9"/></g>
+      <text x="212" y="226">Elbow angle</text><text x="166" y="128">Shoulder</text><text x="262" y="160">Hip</text><text x="345" y="188">Knee</text>
+    </svg>
+        <div class="more" id="trueform-more"><p>A workout coach that runs on a laptop camera. It tracks up to 12 points on the body, works out joint angles, counts push-ups and sit-ups, and tells you in real time when your form slips.</p><p>Built by a team of four in 2025.</p><ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li><li>Flask</li></ul><div class="links"><a href="https://devpost.com/software/formup">Devpost</a><a href="https://github.com/ScripterRickster/TrueForm">Code</a></div></div>
+      </div>
+    </article>
+    <article class="card" id="learnit">
+      <h3><button aria-expanded="false" aria-controls="learnit-more">Learn It AI</button></h3>
+      <p class="meta"><span class="win">Won Best Education</span>, MasseyHacks XII</p>
+      <div class="stage">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a chat where the tutor replies with a guiding question instead of an answer">
+      <rect x="150" y="44" width="290" height="56" rx="8" fill="#3a3154"/><text x="172" y="78" style="fill:#f4f2f8;font-size:16px">What's the derivative of x²?</text>
+      <rect x="40" y="122" width="330" height="84" rx="8" fill="#060509" stroke="#b69cff" stroke-width="2"/><text x="62" y="157" style="fill:#f4f2f8;font-size:16px">Let's find it together. How much</text><text x="62" y="183" style="fill:#f4f2f8;font-size:16px">does x² grow from x = 3 to 3.1?</text>
+      <rect x="310" y="228" width="130" height="44" rx="8" fill="#e8b9ff"/><text x="375" y="256" text-anchor="middle" style="fill:#060509;font-size:16px">By 0.61</text>
+    </svg>
+        <div class="more" id="learnit-more"><p>Most chatbots hand you the answer. Learn It AI teaches you the topic, so you work through the problem yourself.</p><p>Built by a team of three in 2026.</p><ul class="tags"><li>Groq API</li><li>Generative AI</li></ul><div class="links"><a href="https://devpost.com/software/learn-it-ai">Devpost</a><a href="https://github.com/LXboop/MHXII_Project">Code</a></div></div>
+      </div>
+    </article>
+    <article class="card" id="focus">
+      <h3><button aria-expanded="false" aria-controls="focus-more">Focus Bubble</button></h3>
+      <p class="meta">MasseyHacks X</p>
+      <div class="stage">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a study timer inside a bubble"><circle cx="240" cy="150" r="112" fill="#060509" stroke="#3a3154" stroke-width="10"/><path d="M240 38A112 112 0 1 1 128 150" fill="none" stroke="#b69cff" stroke-width="10" stroke-linecap="round"/><circle cx="92" cy="74" r="20" fill="none" stroke="#e8b9ff" stroke-width="4"/><circle cx="392" cy="232" r="28" fill="none" stroke="#e8b9ff" stroke-width="4"/><circle cx="404" cy="76" r="11" fill="#e8b9ff"/><text x="240" y="166" text-anchor="middle" style="fill:#f4f2f8;font-size:46px">25:00</text></svg>
+        <div class="more" id="focus-more"><p>A website that puts study tools in one place, for students who struggle to stay organized. Built by a team of three.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://focus-bubble.netlify.app/">Live site</a><a href="https://devpost.com/software/focus-bubble">Devpost</a></div></div>
+      </div>
+    </article>
+    <article class="card" id="workmanager">
+      <h3><button aria-expanded="false" aria-controls="workmanager-more">WorkManager Dashboard</button></h3>
+      <p class="meta">MasseyHacks IX</p>
+      <div class="stage">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a dashboard with a clock and a to-do list"><rect x="50" y="36" width="380" height="228" rx="8" fill="#060509" stroke="#3a3154" stroke-width="3"/><circle cx="142" cy="150" r="58" fill="none" stroke="#b69cff" stroke-width="7"/><path d="M142 112V150L168 166" fill="none" stroke="#e8b9ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#b69cff" stroke-width="4"><rect x="238" y="84" width="24" height="24" rx="4"/><rect x="238" y="138" width="24" height="24" rx="4"/><rect x="238" y="192" width="24" height="24" rx="4"/></g><path d="M243 96L249 102L259 88M243 150L249 156L259 142" fill="none" stroke="#e8b9ff" stroke-width="4"/><path d="M280 96H396M280 150H372M280 204H386" stroke="#3a3154" stroke-width="9" stroke-linecap="round"/></svg>
+        <div class="more" id="workmanager-more"><p>A timer, stopwatch, to-do list and event list on one themeable page. I wrote the HTML and did the styling, as part of a team.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://workmanager-dashboard.netlify.app">Live site</a><a href="https://devpost.com/software/workmanager-dashboard-website">Devpost</a></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+ 
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
+.skills h3{color:var(--ice);margin-bottom:14px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:11px 0;border-top:1px solid var(--line)}
+.skills small{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills small a{color:var(--soft)}
+.skills small a:hover{color:var(--ink)}
+</style>
+<section class="band deep" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Programming</h3><ul><li>Python<small><a href="#heart">Heart disease classifier</a>, <a href="#trueform">TrueForm</a>, teaching</small></li><li>Java<small>First-year programming course</small></li><li>C++</li><li>HTML and CSS<small><a href="#workmanager">WorkManager Dashboard</a></small></li></ul></div>
+    <div><h3>Machine learning</h3><ul><li>Logistic regression and scikit-learn<small><a href="#heart">Heart disease classifier</a></small></li><li>Feature engineering and NumPy<small>Certificate coursework</small></li><li>Neural networks<small>Certificate coursework</small></li><li>Decision trees and tree ensembles<small>Certificate coursework</small></li></ul></div>
+    <div><h3>Engineering</h3><ul><li>CAD in Onshape<small>Biomedical device design with WEBMC</small></li><li>Robotics<small>Competition experience</small></li><li>Manufacturing</li><li>Mechanical assembly and diagnostics</li></ul></div>
+  </div>
+</section>
+ 
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px clamp(32px,6vw,90px)}
+.exp article{padding:22px 0;border-top:1px solid var(--line)}
+.exp h3{font-size:21px}
+.exp .meta{color:var(--ice);font-size:15px;margin:5px 0 8px}
+.exp h2{margin-bottom:24px}
+@media(max-width:760px){.exp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experience">
+  <div>
+    <h2>Experience</h2>
+    <article><h3>Design team member, WEBMC</h3><p class="meta">London, ON. September 2026 to present</p><p class="soft">I work on the CAD side in Onshape, helping design and build biomedical devices.</p></article>
+    <article><h3>Teacher and executive, school programming club</h3><p class="meta">Windsor, ON. September 2025 to June 2026</p><p class="soft">I taught Python and core computer science to students in Grades 9 to 12, and coached teams for the Secondary School Programming Competition. Our top teams placed first and second.</p></article>
+    <article><h3>Python instructor, CodeReach</h3><p class="soft" style="margin-top:8px">I taught beginners Python by building games with PyGame.</p></article>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <article><h3>Western University</h3><p class="meta">September 2026 to present</p><p class="soft">Bachelor of Engineering Science, Biomedical Engineering</p></article>
+    <article><h3>Vincent Massey Secondary School</h3><p class="meta">2022 to 2026</p><p class="soft">Final average of 93%</p></article>
+    <article><h3>Certificates</h3><p class="soft" style="margin-top:8px">Supervised Machine Learning: Regression and Classification</p><p class="soft" style="margin-top:8px">Advanced Learning Algorithms</p></article>
+  </div>
+</section>
+ 
+<style>
+.aw{list-style:none;margin:0;padding:0}
+.aw li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.aw b{font:600 20px Inter,sans-serif}
+.aw time{color:var(--ice)}
+@media(max-width:640px){.aw li{grid-template-columns:52px minmax(0,1fr)}.aw span{grid-column:2}}
+</style>
+<section class="band deep" id="awards">
+  <h2>Awards</h2>
+  <ul class="aw">
+    <li><time>2026</time><b>Innovation in Technology Award</b><span class="soft">Scholarship from the Jean Lumb Foundation, sponsored by Ample Ace Holding Ltd.</span></li>
+    <li><time>2026</time><b>Best Education Award</b><span class="soft">MasseyHacks XII, for Learn It AI</span></li>
+    <li><time>2025</time><b>Generative AI Award</b><span class="soft">MasseyHacks XI, for TrueForm</span></li>
+    <li><time>2026</time><b>Silver Community Service Award</b><span class="soft">More than 100 hours of community service</span></li>
+    <li><time>2026</time><b>Academic Award</b><span class="soft">Vincent Massey Secondary School, for a final average above 90%</span></li>
+    <li><time>2026</time><b>Badminton champion</b><span class="soft">City and regional titles: Cities, WECSSAA and SWOSSAA</span></li>
+  </ul>
+</section>
+ 
+<style>
+#contact{background:#24183f}
+#contact h2{margin-bottom:16px}
+#contact .mail{display:inline-block;font:600 clamp(20px,2.6vw,28px) Inter,sans-serif;color:var(--ink);margin:0 0 22px;overflow-wrap:anywhere}
+#contact .go{margin:0}
+footer{background:var(--deep);color:var(--soft);font-size:14px;padding:24px max(5vw,16px,calc((100vw - 1240px)/2))}
+</style>
+<section class="band" id="contact">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:benjaminru.eng@gmail.com">benjaminru.eng@gmail.com</a>
+  <div class="go"><button class="btn" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/benjamin-ru-4863133a5/">LinkedIn</a><a class="btn" href="https://github.com/BenjaminHacks">GitHub</a><a class="btn" href="https://devpost.com/0id">Devpost</a></div>
+</section>
+</main>
+<footer>Benjamin Ru, Windsor and London, Ontario</footer>
+ 
+<style>
+.rise{transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.wait{opacity:0;translate:0 30px}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+// Project cards: hover with a mouse, tap on touch, Enter or Space on a keyboard
+const cards=[...document.querySelectorAll('.card')];
+const open=(c,on)=>{for(const o of cards){const v=o===c&&on;o.classList.toggle('on',v);o.querySelector('button').setAttribute('aria-expanded',v)}};
+let ptr='';
+addEventListener('pointerdown',e=>{ptr=e.pointerType},true);
+addEventListener('keydown',e=>{ptr='';if(e.key==='Escape')open(null,false)},true);
+for(const c of cards){
+  c.onpointerenter=e=>{if(e.pointerType==='mouse')open(c,true)};
+  c.onpointerleave=e=>{if(e.pointerType==='mouse')open(c,false)};
+  c.onclick=e=>{if(!e.target.closest('a'))open(c,ptr==='mouse'||!c.classList.contains('on'))};
+}
+for(const a of document.querySelectorAll('#skills a'))a.onclick=()=>open($(a.hash.slice(1)),true);
+ 
+// Heartbeat trace: each bump is one part of the beat, placed by its phase (0 to 1)
+const cv=$('ecg'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const bump=(p,m,w,h)=>h*Math.exp(-(((p-m)/w)**2));
+const beat=p=>bump(p,.2,.03,.13)+bump(p,.335,.011,-.12)+bump(p,.36,.011,1)+bump(p,.387,.012,-.26)+bump(p,.62,.05,.24);
+const wide=innerWidth>700,N=wide?1400:700,SECS=wide?6:3.4;let rate=72;let buf=[],ph=0,W=0,H=0,last=0,left=0,seen=true;
+const step=()=>{rate+=($('bpm').value-rate)*.006;ph=(ph+rate/60*SECS/N)%1;buf.push(beat(ph));if(buf.length>N)buf.shift()};
+const fill=()=>{for(let i=0;i<N;i++)step()};
+const draw=()=>{
+  g.clearRect(0,0,W,H);
+  const y=v=>H*.68-v*H*.6;
+  const fade=g.createLinearGradient(0,0,W*.45,0);fade.addColorStop(0,'rgba(182,156,255,0)');fade.addColorStop(1,'#b69cff');
+  g.strokeStyle=fade;g.lineWidth=3;g.lineJoin='round';g.beginPath();
+  buf.forEach((v,i)=>g.lineTo(i/(N-1)*(W-14),y(v)));g.stroke();
+  g.fillStyle='#e8b9ff';g.beginPath();g.arc(W-14,y(buf[N-1]),6,0,7);g.fill();
+};
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()};
+fill();
+const ro=new ResizeObserver(size);ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});io.observe(cv);
+$('bpm').oninput=()=>{$('rate').textContent=$('bpm').value+' bpm';if(still.matches){rate=+$('bpm').value;fill();draw()}};
+const tick=ms=>{const dt=Math.min(.05,(ms-last)/1000);last=ms;if(seen&&!still.matches){left+=dt*N/SECS;while(left>=1){step();left--}draw()}requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+ 
+// Title fades as you scroll into About; sections ease in as they arrive
+const glide=()=>{const h=innerHeight,y=scrollY;$('home').classList.toggle('off',y<h*.45);if(!still.matches&&y<h){$('who').style.opacity=Math.max(0,1-y/h*1.5);$('who').style.transform=`translateY(${y*.22}px)`}};
+addEventListener('scroll',glide,{passive:true});glide();
+if(!still.matches){
+  const rise=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){const t=e.target;rise.unobserve(t);setTimeout(()=>t.classList.remove('wait'),80*n++)}},{rootMargin:'0px 0px -6% 0px'});
+  for(const t of document.querySelectorAll('.about>*,.band>h2,.card,.skills>div,.exp h2,.exp article,.aw li'))if(t.getBoundingClientRect().top>innerHeight){t.classList.add('wait');void t.offsetWidth;if(!t.matches('.card'))t.classList.add('rise');rise.observe(t)}
+}
+ 
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('benjaminru.eng@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above'}setTimeout(()=>$('copy').textContent='Copy email',2000)};
+}
+</script>
+</body>
+</html>
